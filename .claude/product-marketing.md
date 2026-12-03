@@ -10,10 +10,11 @@ Atualizado em 03/12/2026.
 
 - Razão social: New Service Equipamentos Industriais Ltda. CNPJ 50.582.366/0001-94.
 - Nome de uso: NEW Válvulas e Equipamentos Industriais.
-- Endereço publicado: Rua Argentina Grillo Badia, 960, Distrito Industrial, Sertãozinho/SP, CEP 14176-113.
-  **A CONFIRMAR:** a foto da fachada mostra o número 680.
+- Endereço (informado pela NEW em 03/12/2026): Rua Vicente Gallati, 255, Distrito Industrial, Sertãozinho/SP.
+  **A CONFIRMAR:** CEP. A foto da fachada no site mostra o número 680 (prédio anterior?).
+- Atendimento 24 horas (informado pela NEW em 03/12/2026).
 - Contato: WhatsApp e telefone (16) 99722-3976; comercial@newequipamentos.ind.br.
-- **A CONFIRMAR:** telefone fixo, horário de atendimento, ano de abertura, nome do responsável técnico.
+- **A CONFIRMAR:** telefone fixo, ano de abertura, nome do responsável técnico.
 
 ## O que vende
 

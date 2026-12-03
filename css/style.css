@@ -226,6 +226,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hero-lead { margin-top: 28px; max-width: 40ch; font-size: var(--step-lead); line-height: 1.45; }
 .hero-fact { margin-top: 14px; color: var(--muted-dark); }
+.hero-fact strong { color: var(--brand); font-weight: 700; font-size: var(--step-lead); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
 .hero :focus-visible { outline-color: var(--brand); }
 
@@ -240,7 +241,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-palco { height: 56svh; width: calc(56svh * 2.5714); left: calc(50% - 56svh * 2.5714 * 0.50083); }
   .hero-title { font-size: var(--step-head); }
   .hero-lead { margin-top: 12px; font-size: var(--step-body); }
-  .hero-fact { display: none; }
+  .hero-fact { margin-top: 10px; }
+  .hero-fact span { display: none; }
   .hero-actions { margin-top: 18px; }
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-spec { margin-top: 14px; font-size: var(--step-small); }
@@ -1108,3 +1110,6 @@ details:not([open]) > :not(summary) { display: none; }
 
 /* ---------- WhatsApp flutuante recua quando ficaria em cima de um botão ou de um dado ---------- */
 .js .whatsapp-float.is-recuada { opacity: 0; pointer-events: none; transform: translateY(12px); }
+
+/* ---------- Atendimento 24 horas: a linha de destaque do cartão de contato ---------- */
+.contato-card .contato-24h dd { color: var(--brand-bright); font-family: var(--font-display); font-weight: 600; font-size: var(--step-sub); line-height: 1; }

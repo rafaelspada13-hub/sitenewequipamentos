@@ -24,7 +24,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg); } 
   check(!/burger/i.test(html), 'menciona W.Burger');
   check(!html.includes('99709'), 'exibe o telefone 99709-4211');
   check(!/\p{Extended_Pictographic}/u.test(text), 'contém emoji');
-  for (const s of ['50.582.366/0001-94', 'Rua Argentina Grillo Badia, 960', '14176-113', 'comercial@newequipamentos.ind.br']) {
+  for (const s of ['50.582.366/0001-94', 'Rua Vicente Gallati, 255', 'comercial@newequipamentos.ind.br']) {
     check(text.includes(s), `rodapé/contato sem "${s}"`);
   }
   check(await page.locator('a[href^="https://wa.me/5516997223976"]').count() > 0, 'sem link de WhatsApp');
@@ -69,6 +69,9 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg); } 
   check(imgsProduto.some((src) => src.includes('pressure-seal')), 'imagem da pressure seal ausente');
   check(imgsProduto.length >= 8 && imgsProduto.every((src) => src.startsWith('img/estudio/')), `imagens de produto fora do estúdio: ${imgsProduto}`);
   check(text.includes('24 anos'), 'tempo de experiência ausente');
+  // atendimento 24 horas: na abertura, no contato e no fecho da página
+  for (const sel of ['#inicio', '#contato', '.footer']) check((await page.textContent(sel)).includes('24 horas'), `atendimento 24 horas ausente em ${sel}`);
+  check(!text.includes('Grillo Badia') && !text.includes('14176-113'), 'endereço antigo ainda aparece');
   // a redutora do render é de saneamento: não ilustra o bloco de vapor e processo
   check(await page.locator('.servico-destaque img[src*="estudio/redutora"]').count() === 0, 'redutora de saneamento no bloco de vapor');
   check(await page.locator('.servico-destaque img[src*="estudio/controle"]').count() === 1, 'válvula de controle ausente dos serviços');
