@@ -40,9 +40,13 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg); } 
   for (const f of ['nome', 'empresa', 'email', 'telefone', 'produto', 'mensagem']) {
     check(await page.locator(`#orcamentoForm [name="${f}"]`).count() === 1, `form sem campo ${f}`);
   }
-  for (const f of ['nome', 'email', 'mensagem']) {
+  for (const f of ['nome', 'mensagem']) {
     check(await page.locator(`#orcamentoForm [name="${f}"][required]`).count() === 1, `campo ${f} deveria ser obrigatório`);
   }
+  // o e-mail é opcional (o pedido sai pelo WhatsApp ou pelo e-mail do próprio cliente), mas continua validado
+  check(await page.locator('#orcamentoForm [name="email"][required]').count() === 0, 'e-mail não deveria ser obrigatório');
+  // título da aba dentro do que o Google mostra, começando pelo serviço
+  check((await page.title()).length <= 60 && (await page.title()).startsWith('Manutenção'), 'título da aba longo ou sem o serviço na frente');
   check(await page.locator('video[poster]').count() === 1, 'vídeo com poster ausente');
   // a lista de clientes saiu do site a pedido da NEW; ficam os segmentos atendidos
   check(await page.locator('.clients-grid').count() === 0 && !text.includes('Principais clientes') && !text.includes('Usina Caeté'), 'lista de clientes voltou');
