@@ -161,7 +161,7 @@
       if (!ok) invalid.push(field);
     });
     if (invalid.length) {
-      var message = 'Preencha nome, um e-mail válido e a mensagem para enviar.';
+      var message = 'Preencha nome e mensagem para enviar. O e-mail é opcional, mas precisa ser um e-mail válido.';
       if (formError.hidden) {
         formError.textContent = message;
         formError.hidden = false;
