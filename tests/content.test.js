@@ -48,6 +48,9 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg); } 
   // título da aba dentro do que o Google mostra, começando pelo serviço
   check((await page.title()).length <= 60 && (await page.title()).startsWith('Manutenção'), 'título da aba longo ou sem o serviço na frente');
   check(await page.locator('video[poster]').count() === 1, 'vídeo com poster ausente');
+  // lista de produtos em grupos, e as perguntas que seguram o pedido respondidas no contato
+  check(await page.locator('#produto optgroup').count() === 5, 'lista de produtos sem grupos');
+  check(await page.locator('#contato .faq details').count() === 5, 'perguntas frequentes ausentes');
   // a lista de clientes saiu do site a pedido da NEW; ficam os segmentos atendidos
   check(await page.locator('.clients-grid').count() === 0 && !text.includes('Principais clientes') && !text.includes('Usina Caeté'), 'lista de clientes voltou');
   check(await page.locator('.segments-list li').count() === 7, 'segmentos atendidos ausentes');

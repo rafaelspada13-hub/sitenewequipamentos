@@ -38,7 +38,7 @@
   --step-display: clamp(2.75rem, 1.6rem + 3.4vw, 4.25rem);
 
   --gutter: clamp(20px, 2.5vw, 32px);
-  --section: clamp(72px, 8vw, 144px);
+  --section: clamp(60px, 8vw, 144px);
   --header-h: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -384,8 +384,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .segments-copy { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  .segments-list { grid-template-columns: 1fr; }
-  .segments-list li { font-size: var(--step-body); min-height: 48px; padding: 8px 12px; }
+  .segments-list li { font-size: var(--step-body); min-height: 56px; padding: 8px 12px; }
 }
 
 /* ---------- Serviços ---------- */
@@ -1051,9 +1050,9 @@ details:not([open]) > :not(summary) { display: none; }
 .projetos-desenho .pj-vista + .pj-vista { margin-top: 32px; }
 .pj-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .pj-abas[hidden] { display: none; }
-.pj-aba { min-height: 44px; padding: 0 16px; border: 1px solid var(--muted); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-.pj-aba:hover { border-color: var(--brand-bright); }
-.pj-aba[aria-pressed="true"] { background: var(--brand-bright); border-color: var(--brand-bright); color: var(--on-bright); }
+.pj-aba { min-height: 44px; padding: 0 16px; border: 0; background: var(--bg-3); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.pj-aba:hover { background: var(--bg-hover); }
+.pj-aba[aria-pressed="true"] { background: var(--brand-bright); color: var(--on-bright); }
 .pj-on .pj-vista { margin-top: 0 !important; }
 .pj-on .pj-vista:not(.is-ativa) { display: none; }
 .pj-on .pj-vista.is-ativa { animation: pj-entra 0.35s var(--ease); }
@@ -1112,4 +1111,11 @@ details:not([open]) > :not(summary) { display: none; }
 .js .whatsapp-float.is-recuada { opacity: 0; pointer-events: none; transform: translateY(12px); }
 
 /* ---------- Atendimento 24 horas: a linha de destaque do cartão de contato ---------- */
-.contato-card .contato-24h dd { color: var(--brand-bright); font-family: var(--font-display); font-weight: 600; font-size: var(--step-sub); line-height: 1; }
+.contato-card .contato-24h dd { padding: 4px 0; color: var(--brand-bright); font-family: var(--font-display); font-weight: 600; font-size: var(--step-sub); line-height: 1; }
+
+/* ---------- Perguntas frequentes (no contato, antes do formulário no celular) ---------- */
+.faq { margin-top: 40px; }
+.faq h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-sub); line-height: 1; margin-bottom: 14px; }
+.faq .item-body > p { color: var(--muted); }
+/* a coluna das perguntas é mais alta que o formulário: ele fica no topo, sem esticar os campos */
+.quote-form { align-self: start; align-content: start; }
