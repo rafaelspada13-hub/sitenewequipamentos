@@ -24,7 +24,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg); } 
   check(!/burger/i.test(html), 'menciona W.Burger');
   check(!html.includes('99709'), 'exibe o telefone 99709-4211');
   check(!/\p{Extended_Pictographic}/u.test(text), 'contém emoji');
-  for (const s of ['50.582.366/0001-94', 'Rua Vicente Gallati, 255', 'comercial@newequipamentos.ind.br']) {
+  for (const s of ['50.582.366/0001-94', 'Rua Vicente Gallati, 255', '14175-430', 'comercial@newequipamentos.ind.br']) {
     check(text.includes(s), `rodapé/contato sem "${s}"`);
   }
   check(await page.locator('a[href^="https://wa.me/5516997223976"]').count() > 0, 'sem link de WhatsApp');
